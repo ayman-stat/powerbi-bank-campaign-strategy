@@ -1,5 +1,19 @@
 # Model card: term-deposit propensity score
 
+[Project overview](../README.md) · [Research and reproduction](README.md) · [Architecture](../docs/architecture.md) · [Recorded metrics](reports/metrics.json)
+
+## Model status and approval boundary
+
+**Status:** independent historical public-data analysis; not approved or deployed for live decisions. Report benchmarks are retained for reproducibility. Challenger recommendations are candidates for prospective validation, not release approvals.
+
+**Evidence boundary:** Response propensity is not treatment effect. Dates reconstructed from row order and missing client identifiers limit temporal and customer-level independence checks.
+
+**Release acceptance:** Check opt-outs, contact frequency, age-related pressure and calibration by cohort. Test changes in campaign eligibility prospectively, not solely by historical contact replay.
+
+**Operational ownership:** a real deployment would require named business, data and model-risk owners, documented approval, monitoring and rollback. Thresholds below are proposed operating rules, not evidence that monitoring is running.
+
+---
+
 Built and evaluated in [`notebooks/02_propensity_model`](notebooks/02_propensity_model.ipynb); used for the contact
 policy in [`notebooks/03_contact_policy`](notebooks/03_contact_policy.ipynb). Owner: Mohamed Ayman (portfolio
 project). Status: demonstration model on public data, not approved for live campaigns.
