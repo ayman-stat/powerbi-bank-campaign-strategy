@@ -5,6 +5,10 @@ descriptive analysis and an exact attempt-cap simulation. These notebooks add wh
 model validated out of time, and a contact policy that combines the score with the cap, priced in money and designed
 to be proven with a randomised holdout.
 
+[Project overview](../README.md) · [Model card](model_card.md) · [Architecture](../docs/architecture.md) · [Metrics](reports/metrics.json)
+
+> Research and report benchmarks are distinct from a production deployment. Model recommendations require prospective validation before operational adoption.
+
 ## Lifecycle
 
 | Stage | Notebook | Key output |
@@ -67,6 +71,8 @@ More: [segment rates](figures/01-segment-rates.png), [information value](figures
 [test panel](figures/02-test-panel.png), [SHAP](figures/02-shap-beeswarm.png), [ranked calling](figures/03-ranked-calling.png).
 
 ## Reproduce
+
+Install the CI dependencies first with `python -m pip install -r requirements-ci.txt` (includes Ruff, pytest, LightGBM and Optuna). The notebook-specific dependencies and commands follow. Record the exact environment and raw-data version when reproducing results.
 
 The notebooks read the raw file through the ETL's own `load()`. It looks for `bank.zip` (UCI Bank Marketing) in the
 folder named by the `BANK_RAW` environment variable, then in `../_raw`, then in `.raw`, and otherwise downloads it from
