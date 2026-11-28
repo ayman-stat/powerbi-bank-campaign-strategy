@@ -72,14 +72,23 @@ More: [segment rates](figures/01-segment-rates.png), [information value](figures
 
 ## Reproduce
 
-Install the CI dependencies first with `python -m pip install -r requirements-ci.txt` (includes Ruff, pytest, LightGBM and Optuna). The notebook-specific dependencies and commands follow. Record the exact environment and raw-data version when reproducing results.
+Use Python 3.12 in a clean virtual environment. The [research requirements](../requirements-research.txt) include the CI, notebook and report-rebuild dependencies. They are not a version lock; record the resolved environment and raw-data version for each reproduction run.
+
+```bash
+python -m venv .venv
+# Activate .venv: source .venv/bin/activate (macOS/Linux), or .venv\\Scripts\\Activate.ps1 (PowerShell)
+python -m pip install -r requirements-research.txt
+python -m pip freeze > environment-local.txt
+python -m pytest -q
+```
+
+Keep `environment-local.txt` local unless intentionally publishing a reviewed, reproducible environment snapshot. The commands below assume the virtual environment is active.
 
 The notebooks read the raw file through the ETL's own `load()`. It looks for `bank.zip` (UCI Bank Marketing) in the
 folder named by the `BANK_RAW` environment variable, then in `../_raw`, then in `.raw`, and otherwise downloads it from
 UCI into `etl/.raw`. From the repo root:
 
 ```bash
-pip install pandas numpy scikit-learn scipy statsmodels matplotlib lightgbm optuna shap jupytext nbconvert ipykernel
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/01_eda.py
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/02_propensity_model.py
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/03_contact_policy.py
