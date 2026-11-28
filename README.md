@@ -1,4 +1,4 @@
-# Retail Bank Campaign Strategy
+# Bank Campaign Optimization | Propensity & Contact Strategy
 
 [![ci](https://github.com/ayman-stat/powerbi-bank-campaign-strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-bank-campaign-strategy/actions/workflows/ci.yml)
 
@@ -8,11 +8,21 @@ Who to call, how often, and how much of conversion is the economy: 41K real tele
 
 ![Campaign overview](docs/img/01-campaign-overview.png)
 
+## Decision context
+
+Prioritise outbound contacts while controlling contact costs and respecting customer preferences.
+
+**Evidence boundary:** Response propensity is not incremental treatment effect. The date reconstruction and observed historical call-cap simulation cannot establish causal impact of a new contact policy.
+
+**Release gate:** Validate on a future campaign, enforce opt-outs and contact limits, and use a randomized policy test before changing customer eligibility.
+
+This is an independent public-data case study, not a deployed client system. See the [architecture and reproducibility guide](docs/architecture.md) and the [model card](ds/model_card.md).
+
 ## What the data says
 
 - Conversion rose from 5% to 52% as the 3-month Euribor fell from 4.6% to 0.8%: the macro backdrop dominated the campaign.
 - Students and retirees convert at 2-3x the campaign average; blue-collar clients at 0.6x. Much of that gap is timing: within a single period the lift shrinks, because those groups were called more in the high-conversion months ([notebook 01](ds/notebooks/01_eda.ipynb)).
-- Capping calls at 5 per client cuts 15% of calls and keeps 96% of subscriptions.
+- A retrospective five-call cap would exclude 15% of observed calls while retaining 96% of observed subscriptions; a prospective test is needed.
 - Clients who said yes to a previous campaign convert at 65%.
 
 ## Pages
@@ -66,6 +76,16 @@ python build/report.py        # writes the PBIR report
 ```
 
 The report and model are generated from code (`build/`, using a shared design toolkit), so every visual, measure and page is reviewable in a diff.
+
+## Engineering checks
+
+```bash
+python -m pip install -r requirements-ci.txt
+ruff check ds tests
+pytest -q
+```
+
+These synthetic-data checks do not regenerate the datasets, execute all research notebooks, or validate the Power BI report in Desktop. For the full data-science workflow, follow [ds/README.md](ds/README.md).
 
 ## Limitations
 
