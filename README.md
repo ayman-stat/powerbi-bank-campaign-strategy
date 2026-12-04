@@ -2,17 +2,17 @@
 
 **Response propensity and contact policy** · Banking / Marketing
 
-[![ci](https://github.com/ayman-stat/powerbi-bank-campaign-strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-bank-campaign-strategy/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://github.com/ayman-stat)
+[![ci](https://github.com/ayman-stat/powerbi-bank-campaign-strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-bank-campaign-strategy/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
 
-Prioritizing outbound contacts and evaluating contact limits under changing economic conditions.
+**Business question:** Which clients should a bank call in a term-deposit campaign, and when should it stop calling?
 
 | Dataset / evidence | Scale or validation | Headline result |
 | :--- | :--- | :--- |
-| 41K historical contacts | 0.751 logistic holdout AUC | 0.80 vs 0.72 random vs temporal LightGBM AUC |
+| 41K historical contacts | 0.751 logistic holdout AUC | LightGBM AUC 0.80 on a random split vs 0.72 on a temporal split |
 
-**Decision takeaway:** The simpler logistic model with macro inputs is competitive with LightGBM. Use propensity for ordering contacts and test eligibility changes prospectively.
+**Recommendation:** The simpler logistic model with macro inputs is competitive with LightGBM. Use propensity for ordering contacts and test eligibility changes prospectively.
 
-> Independent public-data case study. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates; no client deployment is claimed.
+> **Evidence type: public data.** UCI Bank Marketing (41,188 phone contacts, May 2008 - Nov 2010). Propensity is not a treatment effect, and the contact-cap result is retrospective. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates. No client or employer data is used, and no deployment is claimed.
 
 [![Campaign overview — report preview](docs/img/01-campaign-overview.png)](docs/img/01-campaign-overview.png)
 
@@ -117,4 +117,8 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 - [Telecom Churn & Subscriber Value](https://github.com/ayman-stat/powerbi-telecom-churn-value): Telecom / CVM
 
 ---
-Mohamed Ayman, Senior Data Scientist  ·  [Portfolio](https://mohamedaymanstat.vercel.app)  ·  [GitHub](https://github.com/ayman-stat)  ·  [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/)
+## Work with me
+
+Mohamed Ayman, Senior Data Scientist: customer analytics, experimentation and applied statistics. Open to senior roles (remote, or relocating to KSA, UAE or Qatar), part-time contracts and scoped projects.
+
+[Portfolio](https://mohamedaymanstat.vercel.app) · [CV (PDF)](https://mohamedaymanstat.vercel.app/resume.pdf) · [Freelance services](https://mohamedaymanstat.vercel.app/freelance) · [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/) · [GitHub](https://github.com/ayman-stat)
